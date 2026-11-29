@@ -1428,6 +1428,42 @@ img.overrideAvatarLosange {
   display: none !important;
 }
 
+/* Décorations d'avatar (decorations.js)
+   Avatar large : boîte de 200×400 bordure comprise (sujet : .avatar_default,
+   profil : .fiche_avatar). Image de déco de 235×435, cadre centré à 17,5 px du
+   bord. Le calque est positionné depuis l'intérieur de la bordure de 1 px,
+   d'où le décalage de 18,5 px. */
+.deco_host.deco_large {
+  position: relative;
+  overflow: visible;
+}
+
+/* La bordure fait partie de la déco : rendue transparente pour que l'image
+   garde sa taille et sa position */
+.deco_host.deco_large,
+.deco_host.deco_large img {
+  border-color: transparent;
+}
+
+.deco_host .deco_overlay {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  padding: 0;
+  border: 0;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+}
+
+.deco_host.deco_large .deco_overlay {
+  left: -18.5px;
+  top: -18.5px;
+  width: 235px;
+  height: 435px;
+}
+
 .avatar_large img {
   left: -40px;
   top: -30px;
